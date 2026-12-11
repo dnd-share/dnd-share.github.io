@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Player Pack · A Contract Gone Wrong</title>
+  <meta name="description" content="Everything the players need: building a witcher, quick-start witchers, maps and handouts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4ecd8;
+      --paper: #fbf6e9;
+      --ink: #2b2118;
+      --muted: #6b5a47;
+      --accent: #5e2620;
+      --border: #d8c7a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 3.5rem 1rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header .eyebrow {
+      font-family: "Cinzel", serif;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      font-size: .8rem;
+      color: var(--accent);
+      margin: 0 0 .75rem;
+    }
+    h1, h2 { font-family: "Cinzel", serif; font-weight: 700; line-height: 1.2; margin: 0; }
+    h1 { font-size: clamp(2rem, 7vw, 3.2rem); }
+    header .tagline { font-style: italic; color: var(--muted); margin: 1rem auto 0; max-width: 34rem; }
+    nav {
+      display: flex; justify-content: center; gap: .6rem 1.4rem; flex-wrap: wrap;
+      margin-top: 1.75rem; font-family: "Cinzel", serif; font-size: .85rem;
+    }
+    nav a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+    nav a:hover { border-color: var(--accent); }
+    main { max-width: 46rem; margin: 0 auto; padding: 0 1rem 4rem; }
+    section { padding-top: 3rem; }
+    h2 { font-size: 1.55rem; color: var(--accent); margin-bottom: 1rem; }
+    h2::after { content: ""; display: block; width: 3rem; height: 2px; background: var(--accent); margin-top: .6rem; }
+    h3 { font-family: "Cinzel", serif; font-size: 1.15rem; margin: 2rem 0 .6rem; }
+    p { margin: 0 0 1rem; }
+    a { color: var(--accent); }
+    ol, ul { padding-left: 1.4rem; margin: 0 0 1rem; }
+    li { margin-bottom: .35rem; }
+    .note {
+      background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 6px; padding: 1rem 1.2rem; margin: 1.25rem 0;
+    }
+    .note h5 { font-family: "Cinzel", serif; font-size: 1rem; color: var(--accent); margin: 0 0 .5rem; }
+    .note p:last-child, .note ul:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0 1.25rem; font-size: 1rem; line-height: 1.4; }
+    caption { font-family: "Cinzel", serif; font-weight: 700; text-align: left; color: var(--accent); padding-bottom: .4rem; font-size: 1rem; }
+    th { text-align: left; font-family: "Cinzel", serif; font-size: .85rem; color: var(--accent); border-bottom: 2px solid var(--border); padding: .35rem .5rem; }
+    td { padding: .4rem .5rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+    tbody tr:nth-child(even) td { background: rgba(251, 246, 233, .7); }
+    td.c, th.c { text-align: center; }
+    .table-scroll { overflow-x: auto; }
+    /* quick-start witchers */
+    .pcgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .pc { background: var(--paper); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.1rem; font-size: 1rem; line-height: 1.45; }
+    .pcn { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+    .pcc { font-style: italic; color: var(--muted); margin-bottom: .5rem; }
+    .pcrow { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-bottom: .4rem; }
+    .pc table.ab { margin: .3rem 0 .6rem; font-size: .9rem; }
+    .pc table.ab th, .pc table.ab td { text-align: center; padding: .2rem .1rem; }
+    .pc p { margin: 0 0 .45rem; }
+    .pc .pcl { font-size: .92rem; }
+    .pc .pcg { font-size: .92rem; border-top: 1px dotted var(--border); padding-top: .45rem; margin-bottom: 0; }
+    /* locked packs */
+    .locked { padding: 1.1rem 1.25rem; background: var(--paper); border: 1px solid var(--border); border-radius: 6px; }
+    .locked strong { font-family: "Cinzel", serif; font-size: 1rem; color: var(--accent); }
+    .locked strong::before { content: "🔒 "; }
+    .locked form { display: flex; gap: .5rem; margin-top: .75rem; }
+    .locked input {
+      flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: .45rem .6rem;
+      border: 1px solid var(--border); border-radius: 4px; background: #fff; color: var(--ink);
+    }
+    .locked button {
+      font-family: "Cinzel", serif; font-size: .85rem; padding: .45rem .9rem; border: 0; border-radius: 4px;
+      background: var(--accent); color: #fbf6e9; cursor: pointer;
+    }
+    .lock-msg { font-size: .95rem; color: var(--accent); margin: .5rem 0 0; min-height: 1em; }
+    figure { margin: 0 0 1.5rem; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--paper); }
+    figcaption { font-size: .95rem; color: var(--muted); font-style: italic; margin-top: .35rem; text-align: center; }
+    .hint { font-size: 1rem; color: var(--muted); font-style: italic; }
+    details.drinks { background: var(--paper); border: 1px solid var(--border); border-radius: 6px; padding: .7rem 1rem; margin-top: 1rem; }
+    details.drinks summary { cursor: pointer; font-family: "Cinzel", serif; font-size: .95rem; color: var(--accent); }
+    details.drinks table { margin-bottom: .2rem; }
+    .toc { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
+    .toc a {
+      display: block; padding: .7rem 1rem; background: var(--paper); border: 1px solid var(--border);
+      border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 1rem;
+    }
+    .toc a:hover { border-color: var(--accent); }
+    .toc strong { display: block; font-family: "Cinzel", serif; font-size: .9rem; color: var(--accent); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    footer { text-align: center; font-size: .95rem; color: var(--muted); padding: 2rem 1rem 3rem; border-top: 1px solid var(--border); }
+    @media (max-width: 520px) {
+      body { font-size: 1.1rem; }
+      .pcgrid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">A Contract Gone Wrong</p>
+  <h1>Player Pack</h1>
+  <p class="tagline">Everything you need at the table. Some pages stay locked until the DM gives you the password on the night.</p>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#build">Build a Witcher</a>
+    <a href="#quickstart">Quick-Start Witchers</a>
+    <a href="#world">The World</a>
+    <a href="#drinks">Drinking Game</a>
+    <a href="#night1">Night 1</a>
+    <a href="#night2">Night 2</a>
+    <a href="#night3">Night 3</a>
+  </nav>
+</header>
+<main>
+  <section id="start">
+    <h2>Before Night 1</h2>
+    <ul class="toc">
+      <li><a href="index.html#links"><strong>1. Join on D&amp;D Beyond</strong>Unlock the campaign link on the home page</a></li>
+      <li><a href="#build"><strong>2. Read how to build</strong>Five minutes now saves twenty on the night</a></li>
+      <li><a href="#quickstart"><strong>3. Or pick a ready-made witcher</strong>Eight to choose from</a></li>
+    </ul>
+  </section>
+
+  <section id="build">
+    <h2>Building Your Witcher</h2>
+    <p>You build your witcher on D&amp;D Beyond at the start of night 1, all together, one step at a time. Any class, any species: the Wolf School takes whoever survives the trials. If you would rather not build one, pick a quick-start witcher below and rename them.</p>
+<h3 class="sub">Building on D&amp;D Beyond</h3>
+<ol>
+<li><b>Join the campaign</b> from the D&amp;D Beyond link on the <a href="index.html#links">home page</a>, so you can see the homebrew.</li>
+<li><b>Level 3.</b> Choose any class and species. If someone can't decide, Fighter or Ranger is the classic witcher.</li>
+<li><b>Ability scores:</b> use the standard array (15, 14, 13, 12, 10, 8).</li>
+<li><b>Background:</b> any. Pick one that explains why you ended up at a failing monster-hunting school.</li>
+<li><b>Add the Witcher Training feat</b> (below) as a free extra feat, and choose your Sign.</li>
+<li><b>Equipment:</b> your class's starting kit, two potions of Swallow and 30 golden blumpkins (gold pieces).</li>
+<li><b>One sentence:</b> your name, and the deed Geralt got the credit for.</li>
+</ol>
+<div class="note"><h5>Witcher Training (feat, free for every witcher)</h5>
+<p><b>Sign.</b> Choose one Sign: Aard (<i>thunderwave</i>), Igni (<i>burning hands</i>), Quen (<i>shield</i>), Yrden (<i>entangle</i>) or Axii (<i>charm person</i>). You can cast it once per short rest without a spell slot or components. Its save DC is 12, rising to 13 at level 5.</p>
+<p><b>Wolf medallion.</b> It hums when a real monster is within 60 feet. The DM decides what counts.</p>
+<p><b>Mutations.</b> You can drink Swallow without being poisoned by it. Everyone else who tries is poisoned for an hour.</p></div>
+
+<h3 class="sub">What Every Witcher Has</h3>
+<ul>
+<li><b>A Sign, once per short rest,</b> save DC 12 for everyone: Aard works as <i>thunderwave</i>, Igni as <i>burning hands</i>, Quen as <i>shield</i>, Yrden as <i>entangle</i>, Axii as <i>charm person</i>.</li>
+<li><b>A wolf medallion</b> that hums near real monsters.</li>
+<li><b>Two potions of Swallow,</b> each healing 2d4 + 2 as an action.</li>
+<li><b>Silver and steel.</b> Flavour only: any weapon works on any monster.</li>
+</ul>
+<table><caption>Signs and Spells at a Glance</caption>
+<thead><tr><th>Sign or spell</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Aard</b> (thunderwave)</td><td>Action. Everything in a 15-foot cube from you makes a Con save: 2d8 thunder damage and pushed 10 feet, or half damage and no push on a success. Heard 300 feet away.</td></tr>
+<tr><td><b>Igni</b> (burning hands)</td><td>Action. A 15-foot cone of fire: Dex save, 3d6 fire damage, half on a success. Lights anything flammable.</td></tr>
+<tr><td><b>Quen</b> (shield)</td><td>Reaction when you're hit: +5 AC until the start of your next turn, including against that attack.</td></tr>
+<tr><td><b>Yrden</b> (entangle)</td><td>Action. A 20-foot square within 90 feet becomes a glowing trap: Str save or restrained (concentration, up to 1 minute). A restrained creature can use its action to try a Str check to break free.</td></tr>
+<tr><td><b>Axii</b> (charm person)</td><td>Action. One humanoid within 30 feet makes a Wis save (with advantage if you're fighting it) or is charmed by you for 1 hour.</td></tr>
+<tr><td><i>Hunter's mark</i></td><td>Bonus action. Mark a creature within 90 feet: your weapon hits on it deal an extra 1d6 (concentration, 1 hour).</td></tr>
+<tr><td><i>Cure wounds</i></td><td>Action. Touch a creature: it regains 1d8 + 2 hit points.</td></tr>
+<tr><td><i>Speak with animals</i></td><td>Action. For 10 minutes you can talk with beasts, including Roach.</td></tr>
+<tr><td><i>Pass without trace</i> (level 5)</td><td>Action. For 1 hour (concentration), you and allies within 30 feet get +10 to Stealth.</td></tr>
+</tbody></table>
+<h3 class="sub">Fighters (Champion)</h3>
+<ul>
+<li><b>Second Wind</b> (bonus action, once per short rest): heal 1d10 + 3.</li>
+<li><b>Action Surge</b> (once per short rest): one extra action on your turn.</li>
+<li><b>Improved Critical:</b> a 19 or 20 on an attack roll is a critical hit.</li>
+</ul>
+<h3 class="sub">Rangers (Hunter)</h3>
+<ul>
+<li><b>Colossus Slayer:</b> once per turn, deal an extra 1d8 to a creature that's already hurt.</li>
+<li><b>Monster Lore:</b> advantage on checks to recall facts about monsters and to track them.</li>
+<li><b>Spells</b> (three 1st-level slots, save DC 12): <i>hunter's mark</i>, <i>cure wounds</i>, <i>speak with animals</i>.</li>
+</ul>
+<table><caption>Levelling Up</caption>
+<thead><tr><th>Night</th><th class="c">Level</th><th class="c">HP</th><th>What changes</th></tr></thead><tbody>
+<tr><td>1</td><td class="c">3</td><td class="c">28</td><td>Starting point, as above</td></tr>
+<tr><td>2</td><td class="c">4</td><td class="c">36</td><td>+2 to the main ability: attacks and damage +1</td></tr>
+<tr><td>3</td><td class="c">5</td><td class="c">44</td><td>Extra Attack; attacks +1 more; Sign DC 13, usable twice per short rest; rangers gain two 2nd-level slots and <i>pass without trace</i></td></tr>
+</tbody></table>
+  </section>
+
+  <section id="quickstart">
+    <h2>Quick-Start Witchers</h2>
+    <p>Eight ready-made witchers, for anyone who arrives late, gets stuck, or just wants to start playing. Rename them freely. Each card's last lines say what changes when everyone levels up on nights 2 and 3.</p>
+    <div class="pcgrid"><div class="pc"><div class="pcn">Brannoc</div><div class="pcc">Fighter (Champion) 3 · Folk Hero · Great Weapon Fighting</div>
+<div class="pcrow"><span><b>AC</b> 16 (chain mail)</span><span><b>HP</b> 28</span><span><b>Init</b> +1</span><span><b>Speed</b> 30 ft.</span></div>
+<table class="ab"><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>16 (+3)</td><td>12 (+1)</td><td>15 (+2)</td><td>9 (−1)</td><td>13 (+1)</td><td>11 (+0)</td></tr></table>
+<p><b>Saves</b> Str +5, Con +4. <b>Skills</b> Animal Handling +3, Athletics +5, Intimidation +2, Survival +3. <b>Passive Perception</b> 11. <b>Tools</b> cook's utensils, land vehicles.</p>
+<p><b>Attack</b> Greatsword +5, 2d6 + 3 slashing; javelin +5, 1d6 + 3 piercing (30/120 ft.). <b>Sign</b> Aard (<i>thunderwave</i>), DC 12.</p>
+<p class="pcl"><b>Hit Dice</b> 3d10. <b>Level 4:</b> 36 HP, Str 18: attacks and damage +1. <b>Level 5:</b> 44 HP, Extra Attack, proficiency +1 (attacks, proficient skills and saves, Sign DC 13).</p><p class="pcg"><b>Geralt got the credit for:</b> Slew the Griffin of Hindarsfjall. The ballad says he held the horse. <b>Play them as:</b> Huge, polite; apologises to monsters before hitting them.</p></div><div class="pc"><div class="pcn">Mira Thornwood</div><div class="pcc">Ranger (Hunter) 3 · Sage · Archery</div>
+<div class="pcrow"><span><b>AC</b> 15 (studded leather)</span><span><b>HP</b> 28</span><span><b>Init</b> +3</span><span><b>Speed</b> 30 ft.</span></div>
+<table class="ab"><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>11 (+0)</td><td>16 (+3)</td><td>15 (+2)</td><td>13 (+1)</td><td>14 (+2)</td><td>9 (−1)</td></tr></table>
+<p><b>Saves</b> Str +2, Dex +5. <b>Skills</b> Arcana +3, History +3, Nature +3, Perception +4, Stealth +5. <b>Passive Perception</b> 14.</p>
+<p><b>Attack</b> Longbow +7, 1d8 + 3 piercing; shortsword +5, 1d6 + 3 piercing. <b>Sign</b> Igni (<i>burning hands</i>), DC 12.</p>
+<p class="pcl"><b>Hit Dice</b> 3d10. <b>Level 4:</b> 36 HP, Dex 18: attacks and damage +1, AC 16, initiative +4. <b>Level 5:</b> 44 HP, Extra Attack, proficiency +1 (attacks, proficient skills and saves, Sign DC 13).</p><p class="pcg"><b>Geralt got the credit for:</b> Burned out a drowner nest. Geralt was asleep nearest the bodies. <b>Play them as:</b> Solves every problem with fire.</p></div><div class="pc"><div class="pcn">Dovik the Unlucky</div><div class="pcc">Fighter (Champion) 3 · Acolyte · Defense</div>
+<div class="pcrow"><span><b>AC</b> 19 (chain mail, shield)</span><span><b>HP</b> 28</span><span><b>Init</b> +0</span><span><b>Speed</b> 30 ft.</span></div>
+<table class="ab"><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>16 (+3)</td><td>11 (+0)</td><td>15 (+2)</td><td>9 (−1)</td><td>14 (+2)</td><td>13 (+1)</td></tr></table>
+<p><b>Saves</b> Str +5, Con +4. <b>Skills</b> Athletics +5, Insight +4, Perception +4, Religion +1. <b>Passive Perception</b> 14.</p>
+<p><b>Attack</b> Longsword +5, 1d8 + 3 slashing; javelin +5, 1d6 + 3 piercing (30/120 ft.). <b>Sign</b> Quen (<i>shield</i>), DC 12.</p>
+<p class="pcl"><b>Hit Dice</b> 3d10. <b>Level 4:</b> 36 HP, Str 18: attacks and damage +1. <b>Level 5:</b> 44 HP, Extra Attack, proficiency +1 (attacks, proficient skills and saves, Sign DC 13).</p><p class="pcg"><b>Geralt got the credit for:</b> Survived fourteen monster attacks. Everyone assumes he was with Geralt. <b>Unlucky Shield:</b> once per night, when an ally within 5 feet is hit, Dovik can take the hit instead (his reaction). <b>Play them as:</b> A pessimist who is always right.</p></div><div class="pc"><div class="pcn">Sasha Greywater</div><div class="pcc">Ranger (Hunter) 3 · Criminal · Two-Weapon Fighting</div>
+<div class="pcrow"><span><b>AC</b> 15 (studded leather)</span><span><b>HP</b> 28</span><span><b>Init</b> +3</span><span><b>Speed</b> 30 ft.</span></div>
+<table class="ab"><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>11 (+0)</td><td>16 (+3)</td><td>15 (+2)</td><td>13 (+1)</td><td>14 (+2)</td><td>9 (−1)</td></tr></table>
+<p><b>Saves</b> Str +2, Dex +5. <b>Skills</b> Deception +1, Investigation +3, Nature +3, Stealth +5, Survival +4. <b>Passive Perception</b> 12. <b>Tools</b> thieves' tools, dice set.</p>
+<p><b>Attack</b> Two shortswords +5, 1d6 + 3 piercing each; longbow +5, 1d8 + 3 piercing (150/600 ft.). <b>Sign</b> Yrden (<i>entangle</i>), DC 12.</p>
+<p class="pcl"><b>Hit Dice</b> 3d10. <b>Level 4:</b> 36 HP, Dex 18: attacks and damage +1, AC 16, initiative +4. <b>Level 5:</b> 44 HP, Extra Attack, proficiency +1 (attacks, proficient skills and saves, Sign DC 13).</p><p class="pcg"><b>Geralt got the credit for:</b> Trapped a wraith for three days. Geralt walked in and took the head. <b>Play them as:</b> Plans everything; nothing goes to plan.</p></div><div class="pc"><div class="pcn">Hollis</div><div class="pcc">Fighter (Champion) 3 · Entertainer · Two-Weapon Fighting</div>
+<div class="pcrow"><span><b>AC</b> 16 (chain mail)</span><span><b>HP</b> 28</span><span><b>Init</b> +1</span><span><b>Speed</b> 30 ft.</span></div>
+<table class="ab"><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>16 (+3)</td><td>13 (+1)</td><td>15 (+2)</td><td>9 (−1)</td><td>11 (+0)</td><td>14 (+2)</td></tr></table>
+<p><b>Saves</b> Str +5, Con +4. <b>Skills</b> Acrobatics +3, Athletics +5, Intimidation +4, Performance +4. <b>Passive Perception</b> 10. <b>Tools</b> disguise kit, lute.</p>
+<p><b>Attack</b> Two shortswords +5, 1d6 + 3 piercing each; javelin +5, 1d6 + 3 piercing (30/120 ft.). <b>Sign</b> Igni (<i>burning hands</i>), DC 12.</p>
+<p class="pcl"><b>Hit Dice</b> 3d10. <b>Level 4:</b> 36 HP, Str 18: attacks and damage +1. <b>Level 5:</b> 44 HP, Extra Attack, proficiency +1 (attacks, proficient skills and saves, Sign DC 13).</p><p class="pcg"><b>Geralt got the credit for:</b> Everything. He wears a white wig, so people think he's an impersonator. <b>Play them as:</b> Desperate to be noticed.</p></div><div class="pc"><div class="pcn">Ilsa Marrow</div><div class="pcc">Ranger (Hunter) 3 · Noble · Archery</div>
+<div class="pcrow"><span><b>AC</b> 15 (studded leather)</span><span><b>HP</b> 28</span><span><b>Init</b> +3</span><span><b>Speed</b> 30 ft.</span></div>
+<table class="ab"><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>9 (−1)</td><td>16 (+3)</td><td>15 (+2)</td><td>11 (+0)</td><td>14 (+2)</td><td>13 (+1)</td></tr></table>
+<p><b>Saves</b> Str +1, Dex +5. <b>Skills</b> Animal Handling +4, History +2, Insight +4, Perception +4, Persuasion +3. <b>Passive Perception</b> 14. <b>Tools</b> playing cards.</p>
+<p><b>Attack</b> Longbow +7, 1d8 + 3 piercing; shortsword +5, 1d6 + 3 piercing. <b>Sign</b> Axii (<i>charm person</i>), DC 12.</p>
+<p class="pcl"><b>Hit Dice</b> 3d10. <b>Level 4:</b> 36 HP, Dex 18: attacks and damage +1, AC 16, initiative +4. <b>Level 5:</b> 44 HP, Extra Attack, proficiency +1 (attacks, proficient skills and saves, Sign DC 13).</p><p class="pcg"><b>Geralt got the credit for:</b> Talked a troll into building a bridge. It's now Geralt's Bridge. <b>Play them as:</b> Talks first, fights second.</p></div><div class="pc"><div class="pcn">Kestrel</div><div class="pcc">Ranger (Hunter) 3 · Urchin · Archery</div>
+<div class="pcrow"><span><b>AC</b> 15 (studded leather)</span><span><b>HP</b> 28</span><span><b>Init</b> +3</span><span><b>Speed</b> 30 ft.</span></div>
+<table class="ab"><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>11 (+0)</td><td>16 (+3)</td><td>15 (+2)</td><td>9 (−1)</td><td>14 (+2)</td><td>13 (+1)</td></tr></table>
+<p><b>Saves</b> Str +2, Dex +5. <b>Skills</b> Nature +1, Perception +4, Sleight of Hand +5, Stealth +5, Survival +4. <b>Passive Perception</b> 14. <b>Tools</b> disguise kit, thieves' tools.</p>
+<p><b>Attack</b> Longbow +7, 1d8 + 3 piercing; shortsword +5, 1d6 + 3 piercing. <b>Sign</b> Aard (<i>thunderwave</i>), DC 12.</p>
+<p class="pcl"><b>Hit Dice</b> 3d10. <b>Level 4:</b> 36 HP, Dex 18: attacks and damage +1, AC 16, initiative +4. <b>Level 5:</b> 44 HP, Extra Attack, proficiency +1 (attacks, proficient skills and saves, Sign DC 13).</p><p class="pcg"><b>Geralt got the credit for:</b> Nothing yet. Passed the Trial last week; Geralt congratulated "the other one". <b>Play them as:</b> Eager; knows every Geralt ballad by heart.</p></div><div class="pc"><div class="pcn">Old Jory</div><div class="pcc">Fighter (Champion) 3 · Hermit · Dueling</div>
+<div class="pcrow"><span><b>AC</b> 18 (chain mail, shield)</span><span><b>HP</b> 28</span><span><b>Init</b> +0</span><span><b>Speed</b> 30 ft.</span></div>
+<table class="ab"><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>16 (+3)</td><td>11 (+0)</td><td>15 (+2)</td><td>13 (+1)</td><td>14 (+2)</td><td>9 (−1)</td></tr></table>
+<p><b>Saves</b> Str +5, Con +4. <b>Skills</b> Athletics +5, History +3, Medicine +4, Religion +3. <b>Passive Perception</b> 12. <b>Tools</b> herbalism kit.</p>
+<p><b>Attack</b> Longsword +5, 1d8 + 5 slashing; javelin +5, 1d6 + 3 piercing (30/120 ft.). <b>Sign</b> Quen (<i>shield</i>), DC 12.</p>
+<p class="pcl"><b>Hit Dice</b> 3d10. <b>Level 4:</b> 36 HP, Str 18: attacks and damage +1. <b>Level 5:</b> 44 HP, Extra Attack, proficiency +1 (attacks, proficient skills and saves, Sign DC 13).</p><p class="pcg"><b>Geralt got the credit for:</b> Trained Geralt. Nobody remembers Jory was the senior student. <b>Play them as:</b> Grumpy veteran: "Back in my day..."</p></div></div>
+  </section>
+
+  <section id="world">
+    <h2>The World in Brief</h2>
+    <p>You are witchers of the Wolf School at Kaer Morhen, in the Splintered Realms. Three things everyone knows:</p>
+    <ul>
+      <li><b>John Hooke</b> is a real god, and he owns everything.</li>
+      <li>His shops, <b>Hooke's Crannies</b>, are in every town, run by his twin apprentices <b>Penny and Pound</b>, who each say half a sentence.</li>
+      <li>Everyone, Kaer Morhen included, owes him money.</li>
+    </ul>
+    <p>And everyone has heard of <b>Geralt of Rivia</b>, because he gets the credit for everything you do. See the <a href="images/world-map.png" target="_blank" rel="noopener">world map</a>.</p>
+    <h3>The contract</h3>
+    <figure><a href="pack/handout-1.jpg" target="_blank" rel="noopener"><img src="pack/handout-1.jpg" width="648" height="1466" alt="Handout 1: the contract letter" loading="lazy"></a><figcaption>Handout 1: the contract letter (the full letter is on the <a href="index.html#background">home page</a>)</figcaption></figure>
+  </section>
+
+  <section id="drinks">
+    <h2>The Drinking Game</h2>
+    <p>Entirely optional, and it works just as well with tea, juice or something fizzy. Every rule is one sip unless it says two.</p>
+    <div class="note"><h5>House Rules</h5><ul>
+<li><b>Sips, not gulps.</b> Every rule here means one sip unless it says two.</li>
+<li><b>Any drink counts.</b> Alcohol-free players play the same game. Nobody asks why.</li>
+<li><b>Water on the table.</b> Keep a jug out, and refill it at every short rest.</li>
+<li><b>The DM plays on easy mode,</b> or not at all.</li>
+<li><b>Anyone can tap out</b> at any time, no questions. "Geralt passed out" is a valid excuse.</li>
+<li><b>Getting home:</b> sort out lifts or a taxi before night 1, not at 10 pm.</li>
+</ul></div>
+    <h3>Every night</h3>
+    <div class="table-scroll"><table class="wide"><thead><tr><th>When…</th><th>Who drinks</th></tr></thead><tbody>
+<tr><td>Geralt says "Hmm."</td><td>Everyone</td></tr>
+<tr><td>Geralt takes credit for something the players did</td><td>Everyone, two sips</td></tr>
+<tr><td>A witcher drinks a potion of Swallow in the game</td><td>That player, to their health</td></tr>
+<tr><td>Someone rolls a natural 1</td><td>That player</td></tr>
+<tr><td>Someone rolls a natural 20</td><td>That player picks someone else to drink</td></tr>
+<tr><td>Dandelion starts singing</td><td>Everyone, for the length of the verse (one sip, it just feels longer)</td></tr>
+<tr><td>Penny and Pound finish each other's sentence</td><td>The two players closest to the DM</td></tr>
+<tr><td>John Hooke offers someone a loan</td><td>Whoever accepts. Interest is charged later.</td></tr>
+<tr><td>Anyone says "blumpkin" with a straight face</td><td>Everyone else</td></tr>
+<tr><td>A new horse called Roach appears</td><td>Everyone, in memory of the last one</td></tr>
+</tbody></table></div>
+    <h3>The Geralt Rule</h3>
+    <p>At the start of each night, one player is secretly dealt the role of <b>Geralt's Drinking Buddy</b>: write it on a slip of paper and hand it to them folded. Whenever Geralt drinks in the story, so do they, discreetly. At the end of the night the table guesses who it was. If nobody guesses, the Buddy picks who drinks first next night.</p>
+    <p class="hint">Each night's extra rules open with that night's pack below.</p>
+  </section>
+
+  <section id="night1" class="night"><h2>Night 1: Battle Maps</h2>
+<div class="locked" data-lock="night1"><strong>Opens at the start of night 1</strong>
+<form autocomplete="off"><label class="sr-only" for="pw-night1">Password</label><input id="pw-night1" type="text" autocapitalize="none" spellcheck="false" placeholder="Password from the DM" required><button type="submit">Unlock</button></form>
+<p class="lock-msg" aria-live="polite"></p></div><div class="unlocked" hidden></div></section>
+<section id="reveal" class="night"><h2>The End of Night 1</h2>
+<div class="locked" data-lock="reveal"><strong>Opens when the DM says so</strong>
+<form autocomplete="off"><label class="sr-only" for="pw-reveal">Password</label><input id="pw-reveal" type="text" autocapitalize="none" spellcheck="false" placeholder="Password from the DM" required><button type="submit">Unlock</button></form>
+<p class="lock-msg" aria-live="polite"></p></div><div class="unlocked" hidden></div></section>
+<section id="night2" class="night"><h2>Night 2: Handouts and Battle Maps</h2>
+<div class="locked" data-lock="night2"><strong>Opens at the start of night 2</strong>
+<form autocomplete="off"><label class="sr-only" for="pw-night2">Password</label><input id="pw-night2" type="text" autocapitalize="none" spellcheck="false" placeholder="Password from the DM" required><button type="submit">Unlock</button></form>
+<p class="lock-msg" aria-live="polite"></p></div><div class="unlocked" hidden></div></section>
+<section id="end2" class="night"><h2>The End of Night 2</h2>
+<div class="locked" data-lock="end2"><strong>Opens when the DM says so</strong>
+<form autocomplete="off"><label class="sr-only" for="pw-end2">Password</label><input id="pw-end2" type="text" autocapitalize="none" spellcheck="false" placeholder="Password from the DM" required><button type="submit">Unlock</button></form>
+<p class="lock-msg" aria-live="polite"></p></div><div class="unlocked" hidden></div></section>
+<section id="night3" class="night"><h2>Night 3: Handouts and Battle Maps</h2>
+<div class="locked" data-lock="night3"><strong>Opens at the start of night 3</strong>
+<form autocomplete="off"><label class="sr-only" for="pw-night3">Password</label><input id="pw-night3" type="text" autocapitalize="none" spellcheck="false" placeholder="Password from the DM" required><button type="submit">Unlock</button></form>
+<p class="lock-msg" aria-live="polite"></p></div><div class="unlocked" hidden></div></section>
+
+</main>
+<footer>May your rolls be ever natural twenties.</footer>
+<script>
+const LOCKS = {"night1": {"salt": "RasfNkgEIECQ3pvdh32zgA==", "iv": "W1cBAOYMrZgn8+Kf", "ct": "6EU2f33qdsiBm6aypY974Vj/YGbgrSyD8IP65WdPaMhYTwax9QYV2RVQ9+m8qQSbARAJpFGc5C6MT7IELzJ4cRweRGXhOABJU1ui3qWZjk3OiUSQ+3ck38MUe6g7rbMx0qWbFpEsmxfHhnHRaTNt05JplZTL0iam2fU+mpBDa93sXQQU75CtjsSC9tgzwcPnMtkQ/fD2SfP47cQOeNtl/RiKBLgdoSoH6EO312i9HKFWDruAfCBQzdksnqJKnMwj8n7zc2GyYMo32sSsR8fSNd58bU9RMjki7U0EX2BHviCrmQXY3qht960FrL0Mb5EpTU+yo40CejFxNQGxfyaNQ5UxfKMAhGUArQZgEludwPkp0bgZA7o+i70RH5POBdU9SUmVvirj1XC2yUpBEDKqF0C4KeCyf9HpkeUTBWoCaqnO4DTllcA3vRIlhTZvCvKOOqVqMmuJPxLpq8Gonj41IGjBROG8DDCr224QypyPHfR4lZfpUVfS9bYTHPeb5G4vpKQfhXaSMr5rWOqIk2sbSUxXxjv7FNMumHfkUA5YLVC8072pSbOtYS0Wvg/fiUE1Tujd5GX1018x7DXlR/zfqZFE8XQS7oIKoVIAsz56W2AlHvE5f1l9K4RbUK/jyySFPWrOqM0SMuI5ERqkb2tAIlapkPDeTehnWYPlc3F69dkgpHvpAjElt2gSfDWmR3hkfZIEt6c69i63xRJGrYTs5Fauv6lSbi5Cvd0Qv34Y7QvNa/jD2eEN1GaA23Q1EYVMfQUvomMMVi5OMA2RzbC2HMQXeeZ6bzryw3Tsr/eTgXhpGDDERbaNqfXFPZ+yC4on/q0EjsGXpWZ6uCBHr/+4x56/AmBHPyuyB3a0FOXu9KJt58yOcqChijnasoe9et0NQdsbi419q2YaSbPRARD0fU9ivkXuc4ONdhz7wFInrI2x1j0V3WNzoXkeA3pqYGnywjOkCrUejnjbJP5d1pgUXuMXgbOPizMRFIWSjk5VmyTdKp6xo1Y+W+gyL9wL0d+8Sls7jkvbmjp3QJLDrmqP6f4qJ/4MwcpgJZ8FGqr4nsswLEH0ldMUkSSEsvOPFEI/K6F2WOoC4wc0SaFO2uz/bYIbgkqtRdwnqkZsiRWgy8Mqn/t3StaHmt4i5x/HYAS7MXf+8DaMyC3NEuz57nj7ICuBHUWcNIcQbwnAryCyhvxCW/baNvcZxwmFBruNGAyrCXK6jM1WCOInH+0lhf1aTUkDNDXBrDlXhD68iFZGeS6GhJaJyYhEQxWYV1wYddyUdOBDcdA/na5XU+dE2OVD61d/D4lcosPLBWG/j88npZaqCJbnPUpBbAnUIRbKnT1R+SASk8R56kVGB4ZM+nrY798uaotVKKTNoalsPag9uoItgRytFFyrnlKlCVrdxcNPPaIg+zfjgzEUwhaghrojZhjfLVB6sB5PNUtncpmYyxgINIzj54rGNPtTrrFoZf4hf+tR8G6wVcjNnxeEh0pP78XulAErea00RB31t5cdVQdQJYlN2efHDQ7gVs0hGqTiYRM4mukbhwF9A02LQSNtNvHyc+kc42lXkYbmCFYhgojEoEIG8jEGF6PjxL8D19IiH5gzjeMxVLpcb5Hk1AIX/QppymEd9Qpg2fLX0Qk=", "it": 600000}, "reveal": {"salt": "5TI5PvEVL9fUamYAQ2SGpQ==", "iv": "VOvXnoVXs9nmHy3r", "ct": "qLN1cpwmNeeJbK7F5nS0/1PeGFSD29Tddt+PUczG/6GrEGHDWRsAsXW82PFxiRrF1kGMAFhxeqN0WJKbECXx/0i/P0l7Q9yXfKRPitNGXfvjZTzplzgjHCHDDpysybr6SNXWVQ9XIzMp/sBCph1J/zws1T19XMngYiwT2g9PxZESmcoziIi4i1Vrn2pv/nnd5umeFAqRMINubSD4zkNlVqr16ALtfaP5SVO/cyPa+XsY/QK9RunQU355qzYthKiZrsFIU3NFLoUGwAk5wplC", "it": 600000}, "night2": {"salt": "0lXLRx49NvCPdYKgmhp+QA==", "iv": "MA7Kb5jC/4FEjtNf", "ct": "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", "it": 600000}, "end2": {"salt": "QMC0Ss8yc+Aw6VVvXm2MWg==", "iv": "dKX0Z9nVpvr7KU7L", "ct": "lob9srFXpL2+Bi8IG1clKbPUMh4gnxkCC8GiZTqD2TJboZ3db2Z8dzGpn2dl2MZ7ZiRk05BttrrbIW22jZDbqinyBdY3LcURJHbOzYDcDrsj0Ee97ytGsLjf80pGh7AKck8FQ/k9m8VQcHIHPmtqTmgn4ybeqjIMEgtVUvXFw0hWSHHdkQDdvI+GPRJaZPq+d6ZuBSwme615mx8XEXyFkXPacIPMXtkuDmOfbYuCA/7jHCqMsVNwkckK52IXfVBEReAWjEFc606PXqC5JBMb0hEg66QkB0w=", "it": 600000}, "night3": {"salt": "/iQ6bAAfwsvmHiUnPo4Ycw==", "iv": "LUXy+pMOECMpcThl", "ct": "by6X+QY4vcbTgv4cDRQTqCfEy4E/XQ/VkS0M6rPZg6xCSQBTtUSFh0OCGTSQFA3NU6L7QWhrxDEc7hAJQe2jIoU/HJUzfB/4O3mONyPru2Nusl1bCM1pO5LgEHTivRYRVjdDaie8/PzV+QNcTBXNVVdUeQSLN+XgowJsf8TPDJ9gtMeaMcsY/MRDr7+Y0wKc6BIXTLKruKmrIxXVS6woyu0dVlCtjKSJUPDS2yWrBEKH1WWNckpELBv3uiDvq9lfp81QgmIY6qW+yGDWMAsC4/RoCc/mEL7eQCdO4DoxRBpOvFhuz2YiqUjxNGhPzASHqzOsu3jv2AwpJ+THV/9KGb5kd/Y5sALR9g4VymRnKHeWMiY7FVwrxZJIgt7n3KEHbF4Q0SP2MVudV1vCjA0TgsP0Lmir6mI0FjTsauafe2c4OdvsxUiI3gakeerjnwmnyfz9R+cYllw4NF7vJ+T2dUgPebtHGIn71ZTBsHwtvNGTtN3PNgxJsvrZ+VfPXF52vPOBwIWb8sP7jgW55gTH44mqlXhRg7pSpZTAUQiai3BuuC2XDZyBvdKa/98ETqsTiQSS9HyY+Bi0RZUCtY486Am7uq6ZsNud1f4JBgFaYuH6NaFEu7UFxEBHnvnbPPNbYZx7/cOPju+ifAJr0wApo2DnVis+wTC1GhSlo87AiHIB2VOs5qJpyRtRfiLUBmo0owLRX6uvGv76zXwi+3qFtrU6+cuowUipfELUj7K/YTOdRjfDFVGoobn5fS2bpXzSYST0ecOXdBDyyArx31LrQd+N7f7TuYUbMsnQ2eLH057WeSOCQZreGmg4jhuJ3ydJjBwID5RUY5Mvk8HpUX0FjcLEjdRX9RyNiKhI8SIVplDH8CN9m6GUtKd9K4f2u3yfceftZ0Tul9QTWOD1ikv2hhwkzF2NmrIWYbxoF/KtDgesbk4f/5jKqCMFB9bd7QSXYXaXeqSdI/rHf/DBERE/MFmTc/JY/eZuvtr3aj/+PpYK7mOTi/ZZ5lJ+BZTQHPE4U+hCs/HJ7J4mI5Y7AzdK77f3pNxBhhE/BBg6FhmFZmYwrVviPWmNzjt82L7anMpciOzDB7zNI7UnvftLWX3HiwhOIOHGbn8Qso/a8dImRQy1Z0BHInm/wrnhFA3IQ+gLpiKWDxj55POSIp7bnM6sSLKz39t7M9iPdsx90DLjZbg8luUQ5Tzvibn84S/n9HVHLhm8348qkvmpAhy6okU2srH7D7jnen6RaOssWwBE1vv644dwjEknth0+zf/kq5dU1qgKbFCRoySFHa+T3H7oSixvKMdFOHrODXQuY61HxiCAkaxdjGjbdkvxxhUijpE8VMNgnuMamqu41RtUbpNM7RXP4qIWQols7xXPjZ3qWO+ebvzbY8afC4/t4BWuLvj0GucgMvCp010ZJZd6fGmI5LvK7ffoDI/vHjAJ2e2nWdgd6zqtMzbAF0fPtCM2XANZKES1FExXn9NHzqIMd18e/u6/eKAlnlLFmm1MLYkC21Vx9R2aEk1fahqy2nDC3Vl/P44RG+HszQd8MCM+8f/1M40nwpYKcEqsBFxXuRZYLkLpKKBGWXFbrTVDddHs5V/pdOc2RKG32OApqCQ/JSEZodx/vRt6yHn0U/VHuruyQ+HzAgEdvXv2QgF/bWqH9vWY60BFMoXJV03oeDG4PrcDb7cjOwKsvGhfQ5AY4IaZs4g5F6wn6NS0mkCJr0PwCpRUYuIdTL3a0XJjU32v5W1cUvmIBJz6VmhJijanF5Nchx7E1JtoXwE9XUPJ/OZd/MkvpcMODUseAiLJObxF3GnEqzGZuJzbIABFJpcWLwXflSfc3lmcE3dkOE4lbBZlFOQlAyHaOQPCkvn9Od6ESz9Nd69N2vsASM1fZAErvj/Fleo=", "it": 600000}};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+async function keyFor(lock, pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(pw)), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(lock.salt), iterations: lock.it, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+async function unlockPack(id, pw, quiet) {
+  const box = document.querySelector(`[data-lock="${id}"]`);
+  const msg = box.querySelector(".lock-msg");
+  if (!quiet) msg.textContent = "Checking…";
+  let key, html;
+  try {
+    const lock = LOCKS[id];
+    key = await keyFor(lock, pw);
+    html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(lock.iv) }, key, b64(lock.ct)));
+  } catch { if (!quiet) msg.textContent = "That's not it. Check the spelling with the DM."; return; }
+  store.set("acgw-" + id, pw);
+  const body = box.nextElementSibling;
+  body.innerHTML = html; body.hidden = false; box.remove();
+  for (const img of body.querySelectorAll("img[data-enc]")) {
+    try {
+      const buf = new Uint8Array(await (await fetch(img.dataset.enc)).arrayBuffer());
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
+      const url = URL.createObjectURL(new Blob([plain], { type: "image/jpeg" }));
+      img.src = url;
+      const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+      img.replaceWith(a); a.appendChild(img);
+    } catch { img.alt += " (couldn't load; refresh the page)"; }
+  }
+}
+for (const box of document.querySelectorAll("[data-lock]")) {
+  const id = box.dataset.lock;
+  box.querySelector("form").addEventListener("submit", e => { e.preventDefault(); unlockPack(id, box.querySelector("input").value, false); });
+  const saved = store.get("acgw-" + id);
+  if (saved) unlockPack(id, saved, true);
+}
+</script>
+</body>
+</html>
